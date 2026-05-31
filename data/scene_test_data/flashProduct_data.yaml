@@ -1,0 +1,22 @@
+#参数为数组
+create_data:
+  - "flashPromotionCount": 10
+    "flashPromotionId": 2
+    "flashPromotionLimit": 110
+    "flashPromotionPrice": 110
+    "flashPromotionSessionId": 1
+    "id": 30
+    "productId": 20
+    "sort": 10
+
+
+
+update_data:
+  - "flashPromotionCount": 340
+    "flashPromotionId": 2
+    "flashPromotionLimit": 240
+    "flashPromotionPrice": 420
+    "flashPromotionSessionId": 1
+    "id": 80
+    "productId": 230
+    "sort": 130

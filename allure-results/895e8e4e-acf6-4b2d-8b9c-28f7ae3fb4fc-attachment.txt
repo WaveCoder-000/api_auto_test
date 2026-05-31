@@ -1,0 +1,4 @@
+[32mINFO    [0m CouponTest:conftest.py:10 开始执行登录，获取全局 token
+[32mINFO    [0m CouponTest:http_client.py:87 请求 POST http://localhost:8080/admin/login -> 状态码 200
+[32mINFO    [0m CouponTest:conftest.py:14 全局 token 设置成功
+[32mINFO    [0m CouponTest:http_client.py:87 请求 POST http://localhost:8080/coupon/create -> 状态码 200

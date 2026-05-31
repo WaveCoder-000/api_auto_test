@@ -1,0 +1,143 @@
+# coupon_single_data.yaml (参数校验测试版)
+default_create: &default_create
+  name: "默认券"
+  type: 0
+  platform: 1
+  count: 10
+  amount: 10.0
+  perLimit: 1
+  minPoint: 100.0
+  startTime: "2026-05-14T12:09:21.535Z"
+  endTime: "2026-06-14T12:09:21.535Z"
+  useType: 0
+  code: "DEFAULT_CODE"
+  memberLevel: 1
+  productRelationList:
+    - productId: 1
+      productName: "iPhone"
+  productCategoryRelationList:
+    - productCategoryId: 1
+      productCategoryName: "数码"
+
+# ---------- 1. 创建优惠券 ----------
+create_coupon:
+  - name: "正向-全字段有效"
+    data:
+      <<: *default_create
+      name: "正向券_{{timestamp}}"
+      code: "CREATE_{{timestamp}}"
+    expected:
+      success: true
+      code: 200
+      data_not_null: true
+
+  - name: "边界-金额最小值0.01"
+    data:
+      <<: *default_create
+      amount: 0.01
+      minPoint: 0.01
+      code: "MIN_{{timestamp}}"
+    expected:
+      success: true
+      code: 200
+      data_not_null: true
+
+  - name: "缺参-缺少name"
+    data:
+      <<: *default_create
+      code: "MISS_NAME_{{timestamp}}"
+    expected:
+      success: false
+      code: 200
+      data_not_null: true
+      known_issue: true
+
+  - name: "非法-负数金额"
+    data:
+      <<: *default_create
+      amount: -10.0
+      code: "NEG_{{timestamp}}"
+    expected:
+      success: false
+      code: 200
+      data_not_null: true
+      known_issue: true
+
+  - name: "非法-开始时间晚于结束时间"
+    data:
+      <<: *default_create
+      startTime: "2026-06-18T10:00:00.000Z"
+      endTime: "2026-05-18T10:00:00.000Z"
+      code: "TIME_INV_{{timestamp}}"
+    expected:
+      success: false
+      code: 200
+      data_not_null: true
+      known_issue: true
+
+# ---------- 2. 查询列表 ----------
+list_coupon:
+  - name: "正向-默认分页"
+    data:
+      pageNum: 1
+      pageSize: 10
+    expected:
+      success: true
+      code: 200
+      data_not_null: true
+  - name: "边界-pageNum=0"
+    data:
+      pageNum: 0
+      pageSize: 10
+    expected:
+      success: true
+      code: 200
+      data_not_null: true
+  - name: "筛选-按名称"
+    data:
+      name: "测试券"
+      pageNum: 1
+      pageSize: 10
+    expected:
+      success: true
+      code: 200
+      data_not_null: true
+
+# ---------- 3. 详情查询（只保留异常）----------
+detail_coupon:
+  - name: "id为负数"
+    data:
+      id: -1
+    expected:
+      success: false
+      code: 200
+      data_null: true
+  - name: "异常-不存在的ID"
+    data:
+      id: 999999
+    expected:
+      success: false
+      code: 200
+      data_null: true
+
+# ---------- 4. 修改优惠券（只保留异常）----------
+update_coupon:
+  - name: "异常-修改不存在的ID"
+    data:
+      id: 999999
+      name: "修改不存在"
+      amount: 10.0
+    expected:
+      success: false
+#      code: 500
+#      data_null: true
+
+# ---------- 5. 删除优惠券（只保留异常）----------
+delete_coupon:
+  - name: "异常-删除不存在的ID"
+    data:
+      id: 999999
+    expected:
+      success: false
+      code: 500
+      data_null: true

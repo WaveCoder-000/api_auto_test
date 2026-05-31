@@ -1,0 +1,1 @@
+[32mINFO    [0m CouponTest:http_client.py:87 请求 POST http://localhost:8080/coupon/update/999999 -> 状态码 500

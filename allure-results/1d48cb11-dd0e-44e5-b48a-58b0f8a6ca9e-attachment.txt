@@ -1,0 +1,3 @@
+请求URL: http://localhost:8080/coupon/create
+请求头: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Authorization': 'Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImNyZWF0ZWQiOjE3ODAyMjM4ODg1OTgsImV4cCI6MTc4MDgyODY4OH0.G5c9PLFpZl-3t3YoxDPXCRM3R3BKwBEt80K3-nHgS9YC67iRdwVtXFgbOgLkfq0UEG9FizffzgpErDSdc9jBmg'}
+请求体: {'name': '默认券', 'type': 0, 'platform': 1, 'count': 10, 'amount': 0.01, 'perLimit': 1, 'minPoint': 0.01, 'startTime': '2026-05-14T12:09:21.535Z', 'endTime': '2026-06-14T12:09:21.535Z', 'useType': 0, 'code': 'MIN_1780223888', 'memberLevel': 1, 'productRelationList': [{'productId': 1, 'productName': 'iPhone'}], 'productCategoryRelationList': [{'productCategoryId': 1, 'productCategoryName': '数码'}]}

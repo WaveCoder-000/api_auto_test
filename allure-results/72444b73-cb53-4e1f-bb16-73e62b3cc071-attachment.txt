@@ -1,0 +1,3 @@
+请求URL: http://localhost:8080/admin/login
+请求头: {'Content-Type': 'application/json', 'Accept': 'application/json'}
+请求体: {'username': 'admin', 'password': 'macro123'}

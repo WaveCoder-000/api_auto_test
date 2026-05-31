@@ -1,0 +1,161 @@
+# flash_single_data.yaml (统一断言字段)
+create_flash:
+  - name: "正常创建-所有字段完整"
+    data:
+      createTime: "2026-05-18T10:00:00.000Z"
+      endDate: "2026-06-18T10:00:00.000Z"
+      startDate: "2026-05-18T10:00:00.000Z"
+      status: 0
+      title: "单测正常活动"
+    expected:
+      success: true
+      code: 200
+      data_not_null: true
+
+  - name: "缺少必填字段-title"
+    data:
+      createTime: "2026-05-18T10:00:00.000Z"
+      endDate: "2026-06-18T10:00:00.000Z"
+      startDate: "2026-05-18T10:00:00.000Z"
+      status: 0
+    expected:
+      success: false
+      code: 200
+      data_not_null: true
+      known_issue: true
+
+  - name: "标题超长（100字符）"
+    data:
+      title: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      createTime: "2026-05-18T10:00:00.000Z"
+      endDate: "2026-06-18T10:00:00.000Z"
+      startDate: "2026-05-18T10:00:00.000Z"
+      status: 0
+    expected:
+      success: false
+      code: 200
+      data_not_null: true
+      known_issue: true
+
+  - name: "结束时间早于开始时间"
+    data:
+      title: "时间异常"
+      createTime: "2026-05-18T10:00:00.000Z"
+      startDate: "2026-06-18T10:00:00.000Z"
+      endDate: "2026-05-18T10:00:00.000Z"
+      status: 0
+    expected:
+      success: false
+      code: 200
+      data_not_null: true
+      known_issue: true
+
+  - name: "status 为非法值（2）"
+    data:
+      title: "非法状态"
+      createTime: "2026-05-18T10:00:00.000Z"
+      startDate: "2026-05-18T10:00:00.000Z"
+      endDate: "2026-06-18T10:00:00.000Z"
+      status: 2
+    expected:
+      success: false
+      code: 200
+      data_not_null: true
+      known_issue: true
+
+# 查询列表接口测试数据
+list_flash:
+  - name: "默认分页（pageNum=1,pageSize=10）"
+    params:
+      pageNum: 1
+      pageSize: 10
+    expected:
+      code: 200
+      has_list: true
+      data_not_null: true
+  - name: "pageNum=0（非法）"
+    params:
+      pageNum: 0
+      pageSize: 10
+    expected:
+      code: 200
+      list_empty: true
+      data_not_null: true
+  - name: "pageSize=0（非法）"
+    params:
+      pageNum: 1
+      pageSize: 0
+    expected:
+      code: 200
+      list_empty: true
+      data_not_null: true
+  - name: "pageSize 超大（1000）"
+    params:
+      pageNum: 1
+      pageSize: 1000
+    expected:
+      code: 200
+      has_list: true
+      data_not_null: true
+
+# 详情接口测试数据（异常场景）
+detail_flash:
+  - name: "不存在的ID（999999）"
+    flash_id: 999999
+    expected:
+      data_null: true
+      code: 200
+      success: false
+  - name: "负数ID"
+    flash_id: -1
+    expected:
+      data_null: true
+      code: 200
+      success: false
+
+# 修改接口测试数据
+update_flash:
+  - name: "不存在的ID修改"
+    flash_id: 999999
+    update_data:
+      title: "修改不存在的活动"
+    expected:
+      code: 500
+      data_null: true
+      success: false
+  - name: "修改时缺少title"
+    flash_id: 0
+    update_data: {}
+    expected:
+      code: 200
+      data_not_null: true
+      success: false
+      known_issue: true
+
+# 状态修改测试数据
+update_status:
+  - name: "状态改为上线（status=1）"
+    status: 1
+    expected:
+      code: 200
+      success: true
+  - name: "状态改为下线（status=0）"
+    status: 0
+    expected:
+      code: 200
+      success: true
+  - name: "非法状态（status=2）"
+    status: 2
+    expected:
+      code: 200
+      success: false
+      known_issue: true
+
+# 删除接口测试数据
+delete_flash:
+  - name: "不存在的ID删除"
+    flash_id: 999999
+    expected:
+      code: 500
+      data_null: true
+      success: false
