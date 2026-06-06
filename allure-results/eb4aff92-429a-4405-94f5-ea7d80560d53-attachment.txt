@@ -1,2 +1,0 @@
-响应状态码: 200
-响应体: {"code":200,"message":"操作成功","data":{"pageNum":0,"pageSize":10,"totalPage":1,"total":7,"list":[]}}

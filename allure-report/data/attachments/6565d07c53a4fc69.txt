@@ -1,0 +1,8 @@
+[32mINFO    [0m CouponTest:http_client.py:87 请求 POST http://localhost:8080/flash/create -> 状态码 200
+[32mINFO    [0m CouponTest:http_client.py:87 请求 GET http://localhost:8080/flash/list -> 状态码 200
+[32mINFO    [0m CouponTest:http_client.py:87 请求 GET http://localhost:8080/flash/16 -> 状态码 200
+[32mINFO    [0m CouponTest:http_client.py:87 请求 POST http://localhost:8080/flash/update/16 -> 状态码 200
+[32mINFO    [0m CouponTest:http_client.py:87 请求 GET http://localhost:8080/flash/16 -> 状态码 200
+[32mINFO    [0m CouponTest:http_client.py:87 请求 POST http://localhost:8080/flash/update/status/16 -> 状态码 200
+[32mINFO    [0m CouponTest:http_client.py:87 请求 POST http://localhost:8080/flash/delete/16 -> 状态码 200
+[32mINFO    [0m CouponTest:http_client.py:87 请求 GET http://localhost:8080/flash/16 -> 状态码 200

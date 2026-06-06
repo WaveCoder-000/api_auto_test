@@ -1,4 +1,0 @@
-[32mINFO    [0m CouponTest:http_client.py:87 请求 POST http://localhost:8080/coupon/create -> 状态码 200
-[32mINFO    [0m CouponTest:http_client.py:87 请求 GET http://localhost:8080/coupon/list -> 状态码 200
-[32mINFO    [0m CouponTest:http_client.py:87 请求 GET http://localhost:8080/coupon/47 -> 状态码 200
-[32mINFO    [0m CouponTest:http_client.py:87 请求 POST http://localhost:8080/coupon/delete/47 -> 状态码 200

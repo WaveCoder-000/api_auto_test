@@ -1,0 +1,2 @@
+响应状态码: 200
+响应体: {"code":200,"message":"操作成功","data":{"id":53,"flashPromotionId":2,"flashPromotionSessionId":1,"productId":230,"flashPromotionPrice":420.00,"flashPromotionCount":340,"flashPromotionLimit":240,"sort":130}}

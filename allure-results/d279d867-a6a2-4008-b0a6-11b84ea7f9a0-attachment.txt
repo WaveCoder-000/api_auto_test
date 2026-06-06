@@ -1,0 +1,2 @@
+响应状态码: 200
+响应体: {"code":200,"message":"操作成功","data":{"tokenHead":"Bearer ","token":"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImNyZWF0ZWQiOjE3ODA3NDcwOTg0MjgsImV4cCI6MTc4MTM1MTg5OH0.zFlepRqhFyeh1x21IBXo0dwmDFAjsaWdr-bALkquxKYUkXo5vj-BhZ0LVX-X7IQw1Rx51lHSkCWeO3AAbJRcew"}}

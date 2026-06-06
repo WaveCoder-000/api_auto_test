@@ -23,6 +23,7 @@ class FlashAPI:
         return http_client.post(url)
 
 
+
     @staticmethod
     def list_flash(page_num:int =1, page_size:int=20) -> Result:
         params = {

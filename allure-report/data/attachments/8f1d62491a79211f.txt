@@ -1,0 +1,2 @@
+响应状态码: 500
+响应体: {"timestamp":"2026-06-06T11:58:20.959+00:00","status":500,"error":"Internal Server Error","path":"/coupon/update/999999"}

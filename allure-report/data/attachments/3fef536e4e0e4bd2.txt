@@ -1,0 +1,3 @@
+请求URL: http://localhost:8080/coupon/list
+请求头: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Authorization': 'Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImNyZWF0ZWQiOjE3ODA3NDcwOTg0MjgsImV4cCI6MTc4MTM1MTg5OH0.zFlepRqhFyeh1x21IBXo0dwmDFAjsaWdr-bALkquxKYUkXo5vj-BhZ0LVX-X7IQw1Rx51lHSkCWeO3AAbJRcew'}
+请求体: {'pageNum': 1, 'pageSize': 10}

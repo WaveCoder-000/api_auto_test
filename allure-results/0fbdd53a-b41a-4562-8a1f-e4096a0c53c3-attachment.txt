@@ -1,0 +1,2 @@
+响应状态码: 200
+响应体: {"code":200,"message":"操作成功","data":{"pageNum":1,"pageSize":20,"totalPage":1,"total":1,"list":[{"id":61,"type":0,"name":"闭环测试券","platform":1,"count":0,"amount":10.00,"perLimit":1,"minPoint":100.00,"startTime":"2026-05-14T12:09:22.000+00:00","endTime":"2026-06-14T12:09:22.000+00:00","useType":0,"note":"闭环测试专用","publishCount":0,"useCount":0,"receiveCount":0,"enableTime":null,"code":"CLOSE_LOOP_001","memberLevel":1}]}}

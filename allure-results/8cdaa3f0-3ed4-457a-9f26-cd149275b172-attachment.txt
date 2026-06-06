@@ -1,3 +1,0 @@
-请求URL: http://localhost:8080/coupon/delete/38
-请求头: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Authorization': 'Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImNyZWF0ZWQiOjE3ODAyMjM4ODg1OTgsImV4cCI6MTc4MDgyODY4OH0.G5c9PLFpZl-3t3YoxDPXCRM3R3BKwBEt80K3-nHgS9YC67iRdwVtXFgbOgLkfq0UEG9FizffzgpErDSdc9jBmg'}
-请求体: 
